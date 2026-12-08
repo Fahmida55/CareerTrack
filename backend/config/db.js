@@ -1,0 +1,23 @@
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    const mongoUri =
+      process.env.MONGO_URI ||
+      process.env.MONGODB_URI ||
+      process.env.DB_URI ||
+      process.env.DATABASE_URL;
+
+    if (!mongoUri) {
+      throw new Error('.env ফাইলে MongoDB লিংক পাওয়া যায়নি!');
+    }
+
+    const conn = await mongoose.connect(mongoUri);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`MongoDB Connection Error: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;
